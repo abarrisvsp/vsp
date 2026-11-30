@@ -28,6 +28,10 @@ const nextConfig = {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
   images: {
+    // Keep each resized photo for 31 days instead of re-making it every hour.
+    // Uploads always get a new file name, so a changed photo never shows stale.
+    // Cuts Vercel image transformations, cache reads and writes (free-tier limits).
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: 'https', hostname: 'chenrpjikelutxchsvqs.supabase.co', pathname: '/storage/v1/object/public/**' },
       { protocol: 'https', hostname: 'visionarysoundproductions.com', pathname: '/**' },
