@@ -3,6 +3,8 @@ import { Footer } from '@/components/layout/Footer';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { getSiteContent } from '@/lib/actions/content';
 import { InlineRichText } from '@/components/edit-mode/InlineRichText';
+import { ProtectedEmail } from '@/components/shared/ProtectedEmail';
+import { scrambleEmail } from '@/lib/email-scramble';
 import type { Metadata } from 'next';
 import { getSeoSettings } from '@/lib/actions/seo';
 
@@ -78,7 +80,16 @@ export default async function ContactPage() {
             {/* Contact card */}
             <div className="border border-line">
               <ContactRow label="Phone" value={c.footer_phone || '(248) 762-2898'} href={`tel:${(c.footer_phone || '').replace(/[^\d+]/g, '')}`} />
-              <ContactRow label="Email" value={c.footer_email || 'Aaron@VisionarySoundProductions.com'} href={`mailto:${c.footer_email || ''}`} />
+              <ContactRow
+                label="Email"
+                content={
+                  <ProtectedEmail
+                    scrambled={scrambleEmail(c.footer_email || 'Aaron@VisionarySoundProductions.com')}
+                    link
+                    className="text-ink hover:text-brand break-all"
+                  />
+                }
+              />
               <ContactRow label="Studio" value={c.footer_address || 'Commerce Township, MI 48382'} subtext="By appointment only" />
               <ContactRow label="Service area" value={c.footer_service_area || 'Metro Detroit · Midwest · Nationwide on request'} />
             </div>
@@ -130,12 +141,12 @@ export default async function ContactPage() {
   );
 }
 
-function ContactRow({ label, value, href, subtext }: { label: string; value: string; href?: string; subtext?: string }) {
+function ContactRow({ label, value, href, subtext, content }: { label: string; value?: string; href?: string; subtext?: string; content?: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[100px_1fr] gap-4 px-4 py-3 border-b border-line last:border-b-0">
       <span className="text-xs uppercase tracking-wider text-ink-mute">{label}</span>
       <div>
-        {href ? <a href={href} className="text-ink hover:text-brand break-all">{value}</a> : <span className="text-ink">{value}</span>}
+        {content ?? (href ? <a href={href} className="text-ink hover:text-brand break-all">{value}</a> : <span className="text-ink">{value}</span>)}
         {subtext && <p className="text-xs text-ink-mute mt-1">{subtext}</p>}
       </div>
     </div>
