@@ -86,7 +86,7 @@ export default async function ContactPage() {
                   <ProtectedEmail
                     scrambled={scrambleEmail(c.footer_email || 'Aaron@VisionarySoundProductions.com')}
                     link
-                    className="text-ink hover:text-brand break-all"
+                    className="text-ink hover:text-brand whitespace-nowrap text-[length:min(1rem,5.3cqi)]"
                   />
                 }
               />
@@ -143,9 +143,12 @@ export default async function ContactPage() {
 
 function ContactRow({ label, value, href, subtext, content }: { label: string; value?: string; href?: string; subtext?: string; content?: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[100px_1fr] gap-4 px-4 py-3 border-b border-line last:border-b-0">
-      <span className="text-xs uppercase tracking-wider text-ink-mute">{label}</span>
-      <div>
+    // Label sits above its value so long values (the email) get the full width.
+    // The value box is a size container so the email can shrink to fit one line
+    // on narrow screens (see the email row's min(1rem, 5.3cqi) font size).
+    <div className="px-4 py-3 border-b border-line last:border-b-0">
+      <span className="block text-xs uppercase tracking-wider text-ink-mute mb-1">{label}</span>
+      <div className="[container-type:inline-size]">
         {content ?? (href ? <a href={href} className="text-ink hover:text-brand break-all">{value}</a> : <span className="text-ink">{value}</span>)}
         {subtext && <p className="text-xs text-ink-mute mt-1">{subtext}</p>}
       </div>
