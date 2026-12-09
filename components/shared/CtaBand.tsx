@@ -1,5 +1,7 @@
 import { getSiteContent } from '@/lib/actions/content';
 import { StartProjectButton } from './StartProjectButton';
+import { ProtectedEmail } from './ProtectedEmail';
+import { scrambleEmail } from '@/lib/email-scramble';
 
 export async function CtaBand({
   eyebrow = 'Get started',
@@ -38,7 +40,7 @@ export async function CtaBand({
             </div>
             <div>
               <span className="block text-xs uppercase tracking-wider text-ink-mute mb-1">Email</span>
-              <a href={`mailto:${c.footer_email}`} className="text-ink hover:text-brand break-all">{c.footer_email}</a>
+              <ProtectedEmail scrambled={scrambleEmail(c.footer_email || '')} link className="text-ink hover:text-brand break-all" />
             </div>
           </div>
         </div>
