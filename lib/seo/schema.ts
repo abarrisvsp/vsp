@@ -33,7 +33,6 @@ export function organizationSchema(opts?: { phone?: string }) {
     description: SITE.description,
     foundingDate: SITE.foundingYear,
     founder: { '@id': PERSON_ID },
-    email: SITE.email,
     ...(opts?.phone ? { telephone: opts.phone } : {}),
     address: {
       '@type': 'PostalAddress',
