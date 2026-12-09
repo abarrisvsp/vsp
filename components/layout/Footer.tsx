@@ -2,6 +2,8 @@ import { getSiteContent } from '@/lib/actions/content';
 import { InlineRichText } from '@/components/edit-mode/InlineRichText';
 import { SubscribeForm } from '@/components/blog/SubscribeForm';
 import { SocialLinks } from '@/components/layout/SocialLinks';
+import { ProtectedEmail } from '@/components/shared/ProtectedEmail';
+import { scrambleEmail } from '@/lib/email-scramble';
 
 export async function Footer() {
   const c = await getSiteContent([
@@ -46,12 +48,11 @@ export async function Footer() {
         </div>
         <div>
           <p className="text-ink-mute text-xs uppercase tracking-wider mb-1">Email</p>
-          <InlineRichText inline
-            contentKey="footer_email"
-            defaultValue={c.footer_email}
-            tag="p"
+          {/* Scrambled so scraper bots can't read it; shows normally in browsers. */}
+          <ProtectedEmail
+            scrambled={scrambleEmail(c.footer_email || '')}
+            editable={{ contentKey: 'footer_email', revalidate: '/' }}
             className="text-ink"
-            revalidate="/"
           />
         </div>
         <div>
